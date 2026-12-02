@@ -39,6 +39,8 @@
     box-shadow: 0 10px 30px rgba(0,0,0,.3);
   }
   .cta:active { transform: scale(.98); }
+  .hint { margin: 14px 0 0; font-size: 13.5px; font-weight: 600; text-shadow: 0 1px 10px rgba(0,0,0,.6); visibility: hidden; }
+  .hint.show { visibility: visible; }
 </style>
 </head>
 <body>
@@ -48,7 +50,23 @@
     <h1>Earth Laps</h1>
     <p class="tag">旅の移動距離に地球というものさしを。</p>
     <a class="cta" href="https://apps.apple.com/app/apple-store/id6822143997?pt=128846695&amp;ct=tiktok_profile&amp;mt=8">App Store</a>
+    <p class="hint" id="hint">開かないときは、右上の「…」から<br>「ブラウザで開く」を選んでください。</p>
   </div>
 </main>
+<script>
+  // TikTok のアプリ内ブラウザは App Store への移動を止める → Safari で開き直す(iOS 17+ の x-safari-https)。
+  // それでも離れなかったら、右上の「…」の案内を出す。
+  (function () {
+    var ua = navigator.userAgent;
+    var inApp = /musical_ly|BytedanceWebview|TikTok|Instagram|FBAN|FBAV|Line\//i.test(ua);
+    if (!inApp) return;
+    var cta = document.querySelector('.cta');
+    cta.addEventListener('click', function (e) {
+      e.preventDefault();
+      location.href = 'x-safari-' + cta.href;
+      setTimeout(function () { if (!document.hidden) document.getElementById('hint').classList.add('show'); }, 1500);
+    });
+  })();
+</script>
 </body>
 </html>
