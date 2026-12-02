@@ -3,69 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Earth Laps — 旅の移動距離に、地球というものさしを。</title>
-<meta name="description" content="旅の思い出と移動距離を記録するiPhoneアプリ。出発地と到着地を選ぶだけで、これまでの旅が地球何周分かが分かります。">
+<title>Earth Laps — 旅の移動距離に地球というものさしを。</title>
+<meta name="description" content="旅の思い出と移動距離を記録するiPhoneアプリ。">
 <meta name="apple-itunes-app" content="app-id=6822143997">
-<meta property="og:title" content="Earth Laps — あなたは地球を何周できますか？">
-<meta property="og:description" content="旅の思い出と移動距離を記録するiPhoneアプリ。">
-<meta property="og:image" content="https://kenchiiiii1234.github.io/earth-laps-privacy/app/1-hero.jpg">
+<meta property="og:title" content="Earth Laps">
+<meta property="og:description" content="旅の移動距離に地球というものさしを。">
+<meta property="og:image" content="https://kenchiiiii1234.github.io/earth-laps-privacy/app/bg.jpg">
 <link rel="icon" href="icon.png">
 <style>
-  :root { color-scheme: light; }
   * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
   body {
-    margin: 0; color: #0E2240;
-    background: linear-gradient(180deg, #8CC8F2 0%, #CFE7FA 38%, #F4F9FE 100%) fixed;
-    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Segoe UI", sans-serif;
+    color: #fff;
+    background: #1d3b55 url("bg.jpg") center 40% / cover no-repeat;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 480px; margin: 0 auto; padding: calc(36px + env(safe-area-inset-top)) 22px calc(48px + env(safe-area-inset-bottom)); text-align: center; }
-  .icon { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 10px 30px rgba(14,34,64,.18); }
-  h1 { font-size: 30px; letter-spacing: .02em; margin: 14px 0 2px; }
-  .lead { font-size: 17px; font-weight: 600; margin: 0; }
-  .sub { color: #3D5573; margin: 6px 0 24px; font-size: 15px; }
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    background: linear-gradient(180deg, rgba(6,18,34,.55) 0%, rgba(6,18,34,.15) 45%, rgba(6,18,34,.15) 60%, rgba(6,18,34,.6) 100%);
+  }
+  main {
+    position: relative; height: 100vh; height: 100dvh;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: calc(14vh + env(safe-area-inset-top)) 28px calc(9vh + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+  .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 32px rgba(0,0,0,.35); }
+  h1 { font-size: 34px; letter-spacing: .03em; margin: 16px 0 6px; text-shadow: 0 2px 16px rgba(0,0,0,.35); }
+  .tag { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .04em; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
   .cta {
-    display: block; width: 100%; padding: 16px 20px; border-radius: 16px;
-    background: #0E2240; color: #fff; text-decoration: none; font-weight: 700; font-size: 17px;
-    box-shadow: 0 8px 24px rgba(14,34,64,.25);
+    display: block; width: 100%; max-width: 340px; padding: 17px 20px; border-radius: 18px;
+    background: #fff; color: #0E2240; text-decoration: none; font-weight: 700; font-size: 17px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
   }
   .cta:active { transform: scale(.98); }
-  .note { font-size: 12.5px; color: #5A6E88; margin: 10px 0 0; }
-  .shots { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 30px -22px 0; padding: 0 22px 8px; }
-  .shots img { width: 62%; height: auto; aspect-ratio: 660 / 1434; flex: none; border-radius: 18px; scroll-snap-align: center; box-shadow: 0 8px 24px rgba(14,34,64,.15); }
-  ul { list-style: none; padding: 0; margin: 28px 0 0; text-align: left; }
-  li { background: rgba(255,255,255,.72); border-radius: 14px; padding: 12px 16px; margin-bottom: 8px; font-size: 15px; }
-  li b { display: block; font-size: 15.5px; }
-  .bottom { margin-top: 28px; }
-  footer { margin-top: 36px; font-size: 12px; color: #5A6E88; }
-  footer a { color: inherit; }
 </style>
 </head>
 <body>
 <main>
-  <img class="icon" src="icon.png" alt="Earth Laps のアイコン" width="88" height="88">
-  <h1>Earth Laps</h1>
-  <p class="lead">あなたは地球を何周できますか？</p>
-  <p class="sub">旅の思い出と移動距離を記録するiPhoneアプリ</p>
-
-  <a class="cta" href="https://apps.apple.com/app/apple-store/id6822143997?pt=128846695&amp;ct=tiktok_profile&amp;mt=8">App Store で見る(無料)</a>
-  <p class="note">開けないときは、右上の「…」から「ブラウザで開く」を選んでください。</p>
-
-  <div class="shots">
-    <img src="1-hero.jpg" alt="これまでの旅の距離と地球の画面" width="660" height="1434">
-    <img src="2-album.jpg" alt="旅ごとのアルバムの画面" width="660" height="1434" loading="lazy">
-    <img src="3-share.jpg" alt="シェア画像の画面" width="660" height="1434" loading="lazy">
+  <div>
+    <img class="icon" src="icon.png" alt="Earth Laps のアイコン" width="96" height="96">
+    <h1>Earth Laps</h1>
+    <p class="tag">旅の移動距離に地球というものさしを。</p>
   </div>
-
-  <ul>
-    <li><b>出発地と到着地を選ぶだけ</b>飛行機・電車・車・船の距離を自動で計算。</li>
-    <li><b>地球何周分かが分かる</b>これまでの旅を、地球というものさしで。</li>
-    <li><b>旅の写真とルートをアルバムに</b>シェア用の1枚もかんたんに作れます。</li>
-  </ul>
-
-  <a class="cta bottom" href="https://apps.apple.com/app/apple-store/id6822143997?pt=128846695&amp;ct=tiktok_profile&amp;mt=8">App Store で見る(無料)</a>
-
-  <footer><a href="../">プライバシーポリシー</a> ・ <a href="../support/">サポート</a></footer>
+  <a class="cta" href="https://apps.apple.com/app/apple-store/id6822143997?pt=128846695&amp;ct=tiktok_profile&amp;mt=8">App Store で見る</a>
 </main>
 </body>
 </html>
