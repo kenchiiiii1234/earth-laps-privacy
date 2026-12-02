@@ -25,15 +25,16 @@
   }
   main {
     position: relative; height: 100vh; height: 100dvh;
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-    padding: calc(14vh + env(safe-area-inset-top)) 28px calc(9vh + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: env(safe-area-inset-top) 28px calc(6vh + env(safe-area-inset-bottom));
     text-align: center;
   }
   .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 32px rgba(0,0,0,.35); }
   h1 { font-size: 34px; letter-spacing: .03em; margin: 16px 0 6px; text-shadow: 0 2px 16px rgba(0,0,0,.35); }
   .tag { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .04em; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+  .group { width: 100%; display: flex; flex-direction: column; align-items: center; }
   .cta {
-    display: block; width: 100%; max-width: 340px; padding: 17px 20px; border-radius: 18px;
+    display: block; width: 100%; max-width: 300px; margin-top: 40px; padding: 17px 20px; border-radius: 18px;
     background: #fff; color: #0E2240; text-decoration: none; font-weight: 700; font-size: 17px;
     box-shadow: 0 10px 30px rgba(0,0,0,.3);
   }
@@ -42,12 +43,12 @@
 </head>
 <body>
 <main>
-  <div>
+  <div class="group">
     <img class="icon" src="icon.png" alt="Earth Laps のアイコン" width="96" height="96">
     <h1>Earth Laps</h1>
     <p class="tag">旅の移動距離に地球というものさしを。</p>
+    <a class="cta" href="https://apps.apple.com/app/apple-store/id6822143997?pt=128846695&amp;ct=tiktok_profile&amp;mt=8">App Store</a>
   </div>
-  <a class="cta" href="https://apps.apple.com/app/apple-store/id6822143997?pt=128846695&amp;ct=tiktok_profile&amp;mt=8">App Store で見る</a>
 </main>
 </body>
 </html>
